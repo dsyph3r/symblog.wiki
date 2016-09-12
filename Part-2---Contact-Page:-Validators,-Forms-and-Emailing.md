@@ -632,7 +632,7 @@ with the content below.</p>
             <span class="o">-&gt;</span><span class="na">setBody</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">renderView</span><span class="p">(</span><span class="s1">'BloggerBlogBundle:Page:contactEmail.txt.twig'</span><span class="p">,</span> <span class="k">array</span><span class="p">(</span><span class="s1">'enquiry'</span> <span class="o">=&gt;</span> <span class="nv">$enquiry</span><span class="p">)));</span>
         <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'mailer'</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">send</span><span class="p">(</span><span class="nv">$message</span><span class="p">);</span>
 
-        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'session'</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">setFlash</span><span class="p">(</span><span class="s1">'blogger-notice'</span><span class="p">,</span> <span class="s1">'Your contact enquiry was successfully sent. Thank you!'</span><span class="p">);</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'session'</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">getFlashBag()-&gt;add</span><span class="p">(</span><span class="s1">'blogger-notice'</span><span class="p">,</span> <span class="s1">'Your contact enquiry was successfully sent. Thank you!'</span><span class="p">);</span>
 
         <span class="c1">// Redirect - This is important to prevent users re-posting</span>
         <span class="c1">// the form if they refresh the page</span>
@@ -672,11 +672,11 @@ Update the content of the template with the following.</p>
     <span class="nt">&lt;h1&gt;</span>Contact symblog<span class="nt">&lt;/h1&gt;</span>
 <span class="nt">&lt;/header&gt;</span>
 
-{% if app.session.hasFlash('blogger-notice') %}
-    <span class="nt">&lt;div</span> <span class="na">class=</span><span class="s">"blogger-notice"</span><span class="nt">&gt;</span>
-        {{ app.session.flash('blogger-notice') }}
-    <span class="nt">&lt;/div&gt;</span>
-{% endif %}
+{% for flashMessage in app.session.flashbag.get('blogger-notice') %}
+  <span class="nt">&lt;div</span> <span class="na">class=</span><span class="s">"blogger-notice"</span><span class="nt">&gt;</span>
+    {{ flashMessage }}
+  <span class="nt">&lt;/div&gt;</span>
+{% endfor %}
 
 <span class="nt">&lt;p&gt;</span>Want to contact symblog?<span class="nt">&lt;/p&gt;</span>
 
